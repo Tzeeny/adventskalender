@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunnys Adventskalender</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <p class="eyebrow">New York · 7. – 14. Dezember</p>
+    <h1>Sunnys Advent<br><em>in New York</em></h1>
+    <p class="lede">Ein kleines Türchen für jeden Tag, an dem du weg bist. Jedes lässt sich ab seinem Tag öffnen.</p>
+    <p class="today" id="today"></p>
+  </header>
+
+  <main>
+    <div class="grid" id="grid" aria-label="Adventskalender-Türchen"></div>
+  </main>
+
+  <footer>
+    <p>Mit Liebe gemacht, von zu Hause ❤️</p>
+  </footer>
+
+  <svg id="skyline" class="skyline" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="reveal" class="reveal">
+    <form method="dialog" class="reveal-close-form">
+      <button class="reveal-close" aria-label="Schließen">×</button>
+    </form>
+    <p class="reveal-date" id="reveal-date"></p>
+    <h2 id="reveal-title"></h2>
+    <img id="reveal-image" alt="" hidden>
+    <p class="reveal-text" id="reveal-text"></p>
+    <a id="reveal-link" class="reveal-link" target="_blank" rel="noopener" hidden></a>
+  </dialog>
+
+  <script src="doors.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
