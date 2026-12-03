@@ -438,13 +438,13 @@ footer {
 
 .voucher-meta {
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  justify-content: center;
   gap: 8px;
   text-align: center;
 }
 
-.voucher-meta div { min-width: 0; }
+.voucher-meta div { min-width: 0; flex: 1 1 0; }
 
 .voucher-meta dt {
   font-size: .66rem;
@@ -468,4 +468,38 @@ footer {
   .reveal { padding: 30px 16px 20px; }
   .voucher { padding: 18px 16px 14px; }
   .voucher-perf { margin-left: -16px; margin-right: -16px; }
+}
+
+.voucher-stubs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.voucher-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  border: 1.5px dashed rgba(233, 196, 106, .7);
+  border-radius: 10px;
+  background: rgba(233, 196, 106, .08);
+}
+
+.voucher-stub strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--paper);
+}
+
+.stub-icon { font-size: 1.3rem; }
+
+.stub-label {
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
 }

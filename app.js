@@ -180,6 +180,20 @@
         const dd = document.createElement("dd"); dd.textContent = value;
         row.append(dt, dd); meta.appendChild(row);
       }
+      meta.hidden = !(v.meta && v.meta.length);
+
+      // Optional tear-off stubs: "stubs": [{ "label": "Nr. 1", "value": "1 Woche" }, ...]
+      const stubs = document.getElementById("voucher-stubs");
+      stubs.innerHTML = "";
+      for (const s of v.stubs || []) {
+        const el = document.createElement("div");
+        el.className = "voucher-stub";
+        const icon = document.createElement("span"); icon.className = "stub-icon"; icon.textContent = s.icon || v.stubIcon || "🎟️";
+        const val = document.createElement("strong"); val.textContent = s.value || "";
+        const lab = document.createElement("span"); lab.className = "stub-label"; lab.textContent = s.label || "";
+        el.append(icon, val, lab); stubs.appendChild(el);
+      }
+      stubs.hidden = !(v.stubs && v.stubs.length);
     }
 
     const img = document.getElementById("reveal-image");

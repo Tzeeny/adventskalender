@@ -13,7 +13,7 @@ Each door opens on its day or the day after (New York time).
 1. Change the text in `content.json`. Each door can have `title`, `text`, and optionally
    `image` (e.g. `images/day09.jpg`), `imageAlt`, `link`, and `linkText`.
    A door can also show a voucher card instead of text, see day 8 in `content.json`:
-   `"voucher": {"number", "icon", "title", "body", "meta": [["Label", "Value"], ...]}`.
+   `"voucher": {"kicker", "number", "icon", "title", "body", "meta": [["Label", "Value"], ...], "stubs": [{"label", "value"}, ...]}`.
 2. Run `python tools/encode.py`.
 3. Commit and push `doors.js` (and any images).
 
