@@ -1,6 +1,6 @@
 # Sunny's Advent in New York
 
-A small static website with 8 advent doors, one per day from Dec 7 to Dec 14, 2026.
+A small static website with a wide welcome door for Dec 6 and 8 advent doors, one per day from Dec 7 to Dec 14, 2026.
 Each door opens on its day or the day after (New York time).
 
 ## Files

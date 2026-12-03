@@ -160,13 +160,13 @@ main {
   overflow: hidden;
 }
 
-.door:nth-child(odd) .door-panel {
+.door-red .door-panel {
   background:
     linear-gradient(90deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%),
     linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
 }
 
-.door:nth-child(even) .door-panel {
+.door-green .door-panel {
   background:
     linear-gradient(0deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%),
     linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
@@ -502,4 +502,28 @@ footer {
   text-transform: uppercase;
   color: var(--gold);
   font-weight: 700;
+}
+
+/* ---------- Wide welcome door (Dec 6) ---------- */
+
+.door-wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 1;
+  perspective: 1600px;
+}
+
+.door-wide .door-panel {
+  flex-direction: row;
+  gap: 18px;
+  background:
+    linear-gradient(90deg, transparent 12%, var(--red) 12%, var(--red) 16%, transparent 16%),
+    radial-gradient(circle at 20% 0%, rgba(233, 196, 106, .35), transparent 55%),
+    linear-gradient(180deg, #24376e 0%, #14204a 100%);
+}
+
+.door-wide .door-label { margin-top: 0; font-size: .85rem; padding: 5px 14px; }
+
+@media (max-width: 640px) {
+  .door-wide { aspect-ratio: 2.2 / 1; }
+  .door-wide .door-panel { flex-direction: column; gap: 6px; }
 }

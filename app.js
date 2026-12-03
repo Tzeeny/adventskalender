@@ -7,11 +7,12 @@
   const KEY = "sunny-nyc-2026";           // must match tools/encode.py
   const YEAR = 2026;
   const MONTH = 12;
-  const FIRST_DAY = 7;
+  const FIRST_DAY = 6;            // Dec 6 is the wide welcome door above the grid
   const LAST_DAY = 14;
   const TIME_ZONE = "America/New_York";
   // Shuffled like a real advent calendar.
-  const DOOR_ORDER = [10, 7, 13, 9, 14, 8, 12, 11];
+  const WELCOME_DAY = 6;
+  const DOOR_ORDER = [WELCOME_DAY, 10, 7, 13, 9, 14, 8, 12, 11];
   const STORAGE_KEY = "sunny-advent-opened";
 
   // ---------- Dates ----------
@@ -91,17 +92,18 @@
   const grid = document.getElementById("grid");
   const now = today();
 
-  const dayIcons = { 7: "✈️", 8: "🗽", 9: "🍎", 10: "⛸️", 11: "🎄", 12: "☕", 13: "🎁", 14: "❤️" };
+  const dayIcons = { 6: "💌", 7: "✈️", 8: "🗽", 9: "🍎", 10: "⛸️", 11: "🎄", 12: "☕", 13: "🎁", 14: "❤️" };
 
   function render() {
     grid.innerHTML = "";
-    DOOR_ORDER.forEach((day) => {
+    DOOR_ORDER.forEach((day, i) => {
       const state = stateFor(day, now);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `door is-${state}` + (opened.has(day) ? " is-open" : "");
+      const look = day === WELCOME_DAY ? "door-wide" : i % 2 ? "door-red" : "door-green";
+      btn.className = `door ${look} is-${state}` + (opened.has(day) ? " is-open" : "");
       btn.dataset.day = day;
-      const label = state === "locked" ? day + ". Dez." : opened.has(day) ? "Geöffnet" : "Öffne mich";
+      const label = state === "locked" ? day + ". Dez." : opened.has(day) ? "Geöffnet" : day === WELCOME_DAY ? "Hier beginnt's" : "Öffne mich";
       btn.setAttribute("aria-label", `Türchen ${day}, ${label}`);
       btn.innerHTML = `
         <span class="door-inside" aria-hidden="true">${dayIcons[day] || "⭐"}</span>

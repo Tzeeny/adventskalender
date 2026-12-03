@@ -14,7 +14,7 @@ import pathlib
 import sys
 
 KEY = b"sunny-nyc-2026"  # must match KEY in app.js
-DAYS = range(7, 15)
+DAYS = range(6, 15)
 
 root = pathlib.Path(__file__).resolve().parent.parent
 src = root / "content.json"
@@ -26,7 +26,7 @@ found = {d.get("day") for d in doors}
 missing = [d for d in DAYS if d not in found]
 for d in doors:
     if d.get("day") not in DAYS:
-        sys.exit(f"Unexpected day {d.get('day')!r}: days must be 7 to 14.")
+        sys.exit(f"Unexpected day {d.get('day')!r}: days must be 6 to 14.")
     if not d.get("title") or not (d.get("text") or d.get("voucher")):
         print(f"Warning: day {d['day']} has no title or text yet.")
 if missing:
