@@ -58,6 +58,17 @@
 
   // ---------- Remember opened doors (per device) ----------
 
+  // Hidden helper: ?reset clears the remembered doors on this device,
+  // then removes itself from the address (other parameters like ?date stay).
+  (function resetIfAsked() {
+    const params = new URLSearchParams(location.search);
+    if (!params.has("reset")) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    params.delete("reset");
+    const qs = params.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  })();
+
   function loadOpened() {
     try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); }
     catch (e) { return new Set(); }

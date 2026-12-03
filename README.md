@@ -19,4 +19,5 @@ Each door opens on its day or the day after (New York time).
 
 ## Preview a date
 Add `?date=2026-12-09` to the address to see the calendar as it looks on that day.
-Opened doors are remembered in the browser, so use a private window for a fresh preview.
+Opened doors are remembered in the browser. To close them all again on your device, add `?reset`
+to the address (e.g. `?reset&date=2026-12-09`). It clears the remembered doors and then removes itself from the address.
