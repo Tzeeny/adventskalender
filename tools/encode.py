@@ -27,7 +27,7 @@ missing = [d for d in DAYS if d not in found]
 for d in doors:
     if d.get("day") not in DAYS:
         sys.exit(f"Unexpected day {d.get('day')!r}: days must be 7 to 14.")
-    if not d.get("title") or not d.get("text"):
+    if not d.get("title") or not (d.get("text") or d.get("voucher")):
         print(f"Warning: day {d['day']} has no title or text yet.")
 if missing:
     print(f"Warning: no door content yet for day(s) {missing}.")

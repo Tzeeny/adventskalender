@@ -146,7 +146,30 @@
     const d = doors[day] || { title: "Kommt bald", text: "Dieses Türchen wird gerade noch mit Liebe gefüllt." };
     document.getElementById("reveal-date").textContent = pretty(isoFor(day));
     document.getElementById("reveal-title").textContent = d.title || "";
-    document.getElementById("reveal-text").textContent = d.text || "";
+    const textEl = document.getElementById("reveal-text");
+    textEl.textContent = d.text || "";
+    textEl.hidden = !d.text;
+
+    // Optional voucher card: { kicker, number, icon, title, body, meta: [[label, value], ...] }
+    const voucher = document.getElementById("reveal-voucher");
+    const v = d.voucher;
+    voucher.hidden = !v;
+    dialog.classList.toggle("has-voucher", !!v);
+    if (v) {
+      voucher.querySelector(".voucher-kicker").textContent = v.kicker || "Gutschein";
+      document.getElementById("voucher-no").textContent = v.number || "";
+      document.getElementById("voucher-icon").textContent = v.icon || "🎁";
+      document.getElementById("voucher-title").textContent = v.title || "";
+      document.getElementById("voucher-body").textContent = v.body || "";
+      const meta = document.getElementById("voucher-meta");
+      meta.innerHTML = "";
+      for (const [label, value] of v.meta || []) {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt"); dt.textContent = label;
+        const dd = document.createElement("dd"); dd.textContent = value;
+        row.append(dt, dd); meta.appendChild(row);
+      }
+    }
 
     const img = document.getElementById("reveal-image");
     if (d.image) { img.src = d.image; img.alt = d.imageAlt || ""; img.hidden = false; }
