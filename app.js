@@ -57,6 +57,30 @@
     console.error("Could not read doors.js", e);
   }
 
+  // Phones can keep an old copy of doors.js for a long time. Ask the server for
+  // the newest one in the background and swap it in if the texts changed.
+  fetch("doors.js?fresh=" + Date.now(), { cache: "no-store" })
+    .then((r) => (r.ok ? r.text() : ""))
+    .then((js) => {
+      const m = js.match(/window\.DOORS\s*=\s*"([^"]*)"/);
+      if (!m || m[1] === window.DOORS) return;
+      const fresh = {};
+      for (const d of decode(m[1])) fresh[d.day] = d;
+      window.DOORS = m[1];
+      doors = fresh;
+    })
+    .catch(() => { /* offline: keep what we have */ });
+
+  // A phone may show a tab from hours ago without reloading it. When the page
+  // comes back after a while (or from the back/forward cache), load it fresh so
+  // new doors unlock and new texts appear.
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000) location.reload();
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
   // ---------- Remember opened doors (per device) ----------
 
   // Hidden helper: ?reset clears the remembered doors on this device,
