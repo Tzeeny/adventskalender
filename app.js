@@ -116,7 +116,7 @@
   const grid = document.getElementById("grid");
   const now = today();
 
-  const dayIcons = { 6: "💌", 7: "✈️", 8: "🗽", 9: "🍎", 10: "⛸️", 11: "🎄", 12: "☕", 13: "🎁", 14: "❤️" };
+  const dayIcons = { 6: "💌", 7: "✈️", 8: "🗽", 9: "🍎", 10: "⛸️", 11: "🎄", 12: "☕", 13: "🎶", 14: "❤️" };
 
   function render() {
     grid.innerHTML = "";
